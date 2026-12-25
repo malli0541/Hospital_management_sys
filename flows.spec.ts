@@ -1,0 +1,34 @@
+import { test, expect } from "@playwright/test";
+test("records persist and update summary", async ({ page: p }) => {
+  await p.goto("/");
+  await p.getByText("Explore live demo").click();
+  await p.getByText("Beds & wards", { exact: true }).first().click();
+  await p.getByText("Add record").click();
+  await p.getByLabel("Bed number").fill("Test-19");
+  await p.getByLabel("Ward", { exact: true }).fill("ICU");
+  await p.getByText("Save record").click();
+  await expect(p.getByText("Test-19")).toBeVisible();
+  await p.reload();
+  await expect(p.getByText("Test-19")).toBeVisible();
+  await p.getByText("Overview", { exact: true }).click();
+  await expect(p.getByText("Available beds")).toContainText("3");
+  await p.getByText("Test-19").click();
+  await p.getByLabel("Status").selectOption("Occupied");
+  await p.getByText("Save record").click();
+  await expect(p.getByText("Available beds")).toContainText("2");
+  await p.getByPlaceholder("Search records…").fill("Test-19");
+  await expect(p.locator("tbody tr")).toHaveCount(1);
+  const file = p.waitForEvent("download");
+  await p.getByText("Export CSV").click();
+  expect((await file).suggestedFilename()).toBe("MedOps360.csv");
+});
+test("mobile navigation", async ({ page: p }) => {
+  await p.setViewportSize({ width: 375, height: 812 });
+  await p.goto("/");
+  await p.getByLabel("Menu").click();
+  await p.getByText("Modules", { exact: true }).click();
+  await p.getByText("View all modules").click();
+  await p.getByText("Laboratory", { exact: true }).click();
+  await expect(p.getByText("Add record")).toBeVisible();
+  expect(await p.evaluate(() => document.body.scrollWidth)).toBe(375);
+});

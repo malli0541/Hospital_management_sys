@@ -1,0 +1,42 @@
+MedOps360 | How to run the hospital management demo
+
+Install Git and Node.js 24 (includes npm). Open Terminal or PowerShell.
+Run each command on its own line.
+
+1. Download the project
+   git clone https://github.com/malli0541/Hospital_management_sys.git
+   cd Hospital_management_sys
+
+   If you downloaded a ZIP, extract it and open a terminal in the folder
+   containing package.json. Skip the two commands above.
+
+2. Install dependencies
+   npm ci
+
+3. Start the development server
+   npm run dev
+
+4. Keep the terminal open. On the same computer, open either address
+   in your browser once the terminal says Ready.
+
+   Website     http://localhost:3000/
+   Dashboard   http://localhost:3000/?demo=1
+
+   If port 3000 was busy, use the port shown in the terminal.
+   No Firebase account or sign-in is required for the demo.
+   Use synthetic records only. Changes stay in this browser.
+
+5. Press Ctrl+C in the terminal to stop the server.
+   To run it again, open the project folder and repeat step 3.
+
+Optional production build
+   Stop the development server first, then run
+   npm run build
+   npm start
+
+Optional browser tests
+   After building, run npm test. The tests use /usr/bin/chromium by default.
+   Set CHROME_PATH to your Chrome or Chromium executable if it differs.
+
+See README.md for Firebase staging and Vercel setup.
+Keep private settings in .env.local and out of Git.
